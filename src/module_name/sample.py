@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import requests
+import httpx2
 
 
 def main() -> bool:
@@ -18,4 +18,4 @@ def squared(value: int) -> int:
 
 def health_check() -> bool:
     """Returns true when github.com is accessible."""
-    return requests.get("https://github.com").ok
+    return httpx2.get("https://github.com").is_success

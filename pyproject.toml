@@ -15,23 +15,21 @@ classifiers = [
     "Programming Language :: Python :: Implementation :: CPython",
 ]
 dependencies = [
-    "requests>=2.34.2",
+    "httpx2>=2.16.2",
 ]
 
 [dependency-groups]
 format = [
-    "black",
-    "isort",
+    "black>=26.10.1",
+    "isort>=9.0.2",
 ]
 lint = [
-    "flake8",
-    "flake8-pep585",
-    "mypy",
+    "basedpyright>=1.40.2",
 ]
 dev = [
-    "pytest",
-    "pytest-randomly",
-    "coverage",
+    "coverage>=7.17.5",
+    "pytest>=9.2.0",
+    "pytest-randomly>=5.1.0",
 ]
 
 [project.urls]
@@ -40,24 +38,18 @@ homepage = "https://github.com/[ORG NAME]/[REPO NAME]"
 # [project.scripts]
 # python-src-example = "module_name.sample:main"
 
+[tool.uv]
+exclude-newer = "P7D"
+
 [tool.black]
 line-length = 100
-target-version = ["py311"]
 
-[tool.mypy]
-check_untyped_defs = true
-disallow_any_generics = true
-disallow_incomplete_defs = true
-disallow_untyped_defs = true
-no_implicit_optional = true
-warn_redundant_casts = true
-warn_unused_ignores = true
-
-[[tool.mypy.overrides]]
-module = "tests.*"
-disallow_incomplete_defs = false
-disallow_untyped_defs = false
-warn_unused_ignores = false
+[tool.basedpyright]
+strict = ["*"]
+include = ["src", "tests"]
+ignore = ["noxfile.py", "temp_*.py"]
+reportAny = false
+reportExplicitAny = false
 
 [tool.coverage.run]
 branch = true
