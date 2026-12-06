@@ -15,7 +15,7 @@ classifiers = [
     "Programming Language :: Python :: Implementation :: CPython",
 ]
 dependencies = [
-    "requests>=2.34.2",
+    "httpx2>=2.18.0",
 ]
 
 [dependency-groups]
