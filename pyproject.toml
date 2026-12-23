@@ -28,6 +28,7 @@ lint = [
 ]
 dev = [
     "coverage>=7.18.0",
+    "nox>=2026.10.20",
     "pytest>=9.2.0",
     "pytest-randomly>=5.1.0",
 ]
@@ -40,12 +41,10 @@ homepage = "https://github.com/[ORG NAME]/[REPO NAME]"
 
 [tool.black]
 line-length = 100
-target-version = ["py311"]
 
 [tool.coverage.run]
 branch = true
 source = ["src/module_name", "tests"]
-
 
 [tool.coverage.report]
 exclude_lines = [
@@ -57,13 +56,16 @@ exclude_lines = [
 ]
 
 [tool.pyrefly]
-project-includes = [
-    "src",
-    "tests",
-]
-python-platform = "all"
 preset = "strict"
+search-path = [ "." ]
 
 [tool.pyrefly.errors]
-explicit-any-use = "ignore"
-explicit-any = "ignore"
+unused-ignore = "error"
+unused-type-ignore = "error"
+unused-import = "error"
+unused-variable = "error"
+unused-parameter = "error"
+implicit-any-type-argument = "error"
+implicit-any-parameter = "error"
+implicit-reexport = "error"
+# implicit-bool = "error"

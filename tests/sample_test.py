@@ -6,6 +6,8 @@ import pytest
 
 from module_name import sample
 
+from .conftest import JUST_A_SAMPLE
+
 
 def test_main() -> None:
     """Main test"""
@@ -26,3 +28,7 @@ def test_squared(value_in: int, expected: int) -> None:
 
 def test_health_check() -> None:
     assert sample.health_check()
+
+
+def test_static_analysis_imports() -> None:
+    assert JUST_A_SAMPLE
